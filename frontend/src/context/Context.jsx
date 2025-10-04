@@ -26,7 +26,6 @@ const ContextProvider = (props) => {
     }, 75 * index);
   };
 
-  
 
   const newChat = () => {
     setLoading(false);
@@ -35,36 +34,6 @@ const ContextProvider = (props) => {
     setChatHistory([]);
     localStorage.removeItem("chatHistory"); // Clear stored history
   };
-
-  // we have chooseAI already
-  // const getAIResponse = async (prompt) => {
-  //   const model=models.find((model)=>model.key===chooseAI);
-    
-  //   switch (chooseAI) {
-  //     case "meta-llama":
-  //       return await chatCompletion_meta(prompt);
-  //     case "mistral":
-  //       return await chatCompletion_mistral(prompt);
-  //     case "perplexy":
-  //       return await chatCompletion_perplexy(prompt);
-  //     case "deepseek":
-  //       return await chatCompletion_deep(prompt);
-  //     case "qwen":
-  //       return await chatCompletion_qwen(prompt);
-  //     case "ibm":
-  //       return await chatCompletion_ibm(prompt);
-  //     case "ibm_granite":
-  //       return await chatCompletion_ibm_granite(prompt);
-  //     case "gemma":
-  //       return await chatCompletion_gemma(prompt);
-  //     case "response":
-  //       return await chatCompletion_response(model,prompt); //prompt :{query,model,provider}
-  //     case "gemini":
-  //     default:
-  //       return await chatCompletion_gemini(prompt);
-  //   }
-  // };
-
   //testing alternate way
   const getAIResponse = async (prompt) => {
     const model=models.find((m)=>m.key===chooseAI);
@@ -81,17 +50,16 @@ const ContextProvider = (props) => {
     // let query = prompt.query !== undefined ? prompt : input;
     setRecentPrompt(query);
 
+
+    
     // Store in search history
     let searchHistory = JSON.parse(localStorage.getItem("searchHistory")) || [];
     searchHistory.unshift(query);
     localStorage.setItem("searchHistory", JSON.stringify(searchHistory));
 
+
+
     let responseText = await getAIResponse(query); //pass prompt here
-
-    //alternate way
-    //let responseText = await chatCompletion_response(prompt);
-
-
     if (!responseText) {
       setResultData("Error: No response received.");
       setLoading(false);

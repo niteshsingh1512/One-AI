@@ -495,64 +495,6 @@ const MainContent = () => {
             </div>
           </div>
         </div>
-
-        {/* Chat history dropdown with animations */}
-        {/* {searchActive && (
-          <div className="w-full max-w-3xl mt-6 transition-all duration-300">
-            <button
-              onClick={() => setShowHistory(!showHistory)}
-              className={`w-full flex justify-between items-center px-5 py-3 rounded-xl transition-all ${
-                isDark 
-                  ? "bg-gray-700/80 hover:bg-gray-600/80 text-white" 
-                  : "bg-white/90 hover:bg-gray-100/90 text-gray-800"
-              } shadow-md`}
-            >
-              <span className="font-medium">Chat History</span>
-              {showHistory ? <FaChevronUp /> : <FaChevronDown />}
-            </button>
-
-            {showHistory && (
-              <div className={`mt-2 p-4 rounded-xl max-h-72 overflow-y-auto transition-all duration-300 ${
-                isDark ? "bg-gray-800/90 shadow-lg shadow-purple-900/10" : "bg-white/90 shadow-md shadow-blue-200/50"
-              }`}>
-                {chatHistory.length > 0 ? (
-                  <>
-                    <div className="space-y-3">
-                      {chatHistory.map((msg, index) => (
-                        <div 
-                          key={index} 
-                          className={`p-3 rounded-lg transition-all ${
-                            msg.role === "user" 
-                              ? isDark ? "bg-indigo-600/70" : "bg-indigo-500/70 text-white" 
-                              : isDark ? "bg-gray-700/70" : "bg-gray-200/70"
-                          } ${msg.role === "user" ? "ml-8" : "mr-8"}`}
-                        >
-                          <p>{msg.content}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <button
-                      onClick={clearChatHistory}
-                      className={`w-full mt-4 px-4 py-2 rounded-lg transition-all ${
-                        isDark 
-                          ? "bg-red-600/90 hover:bg-red-700/90" 
-                          : "bg-red-500/90 hover:bg-red-600/90"
-                      } text-white font-medium`}
-                    >
-                      Clear Chat History
-                    </button>
-                  </>
-                ) : (
-                  <p className={`text-center py-4 ${isDark ? "text-gray-400" : "text-gray-500"}`}>
-                    No chat history available
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        )} */}
-
-        {/* Search results with enhanced styling */}
         {searchActive && (
           <div className="w-full  my-6 pb-12">
             <div className={`p-6 rounded-2xl transition-all ${
